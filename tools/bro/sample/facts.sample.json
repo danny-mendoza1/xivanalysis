@@ -1,0 +1,188 @@
+{
+	"generatedAt": "2026-12-11T01:07:43.793Z",
+	"source": {
+		"reportCode": "AAAAAAAAAAAAAAAA",
+		"fightId": 5,
+		"url": "https://www.fflogs.com/reports/AAAAAAAAAAAAAAAA?fight=5"
+	},
+	"fight": {
+		"encounter": "Vamp Fatale",
+		"encounterId": 101,
+		"zone": "AAC Heavyweight",
+		"difficulty": "Normal",
+		"kill": true,
+		"duration": "5:30",
+		"bossHpRemainingPercent": 0,
+		"lastPhase": 1,
+		"partySize": 4,
+		"date": "2025-12-11"
+	},
+	"roster": [
+		{
+			"id": 1,
+			"name": "Brother Deez",
+			"job": "Paladin",
+			"server": "Sargatanas",
+			"damageDone": 5940000,
+			"dps": 18000,
+			"rdps": null,
+			"activeTimePercent": 97,
+			"damageTaken": 1100000,
+			"deaths": [],
+			"roster": {
+				"nickname": "Deez",
+				"relationship": "the person who built this (Danny)",
+				"treatment": "straight-shooting. He knows he's bad. Be honest and practical, a little pitying, no sugar-coating, no cruelty."
+			},
+			"publicComparison": {
+				"available": true,
+				"estimatedPercentile": 27,
+				"parseColour": "green",
+				"medianDps": 21993,
+				"top1PercentDps": 30617,
+				"rankedKillsForJob": 2500,
+				"bestInWorld": {
+					"name": "P1",
+					"server": "S",
+					"dps": 30793
+				}
+			}
+		},
+		{
+			"id": 2,
+			"name": "Lord Nutz",
+			"job": "Reaper",
+			"server": "Sargatanas",
+			"damageDone": 9240000,
+			"dps": 28000,
+			"rdps": null,
+			"activeTimePercent": 100,
+			"damageTaken": 180000,
+			"deaths": [],
+			"roster": {
+				"nickname": "Nutz",
+				"relationship": "Danny's wife",
+				"treatment": "hype machine. She is the best thing to happen to this static. Celebrate everything, but still slip in real, useful feedback."
+			},
+			"publicComparison": {
+				"available": true,
+				"estimatedPercentile": 42,
+				"parseColour": "green",
+				"medianDps": 29990,
+				"top1PercentDps": 41750,
+				"rankedKillsForJob": 2500,
+				"bestInWorld": {
+					"name": "P1",
+					"server": "S",
+					"dps": 41990
+				}
+			}
+		},
+		{
+			"id": 3,
+			"name": "Zeke Rambo",
+			"job": "BlackMage",
+			"server": "Sargatanas",
+			"damageDone": 9900000,
+			"dps": 30000,
+			"rdps": null,
+			"activeTimePercent": 98,
+			"damageTaken": 140000,
+			"deaths": [
+				{
+					"atSeconds": 301,
+					"killedBy": "Sadistic Screech"
+				}
+			],
+			"roster": {
+				"nickname": "Zeke",
+				"relationship": "the friend (consented to being roasted)",
+				"treatment": "openly biased against him. Smug, harsh, refuse or grudgingly withhold compliments, blow small mistakes way out of proportion. He is probably the best player of the three, which makes it funnier."
+			},
+			"publicComparison": {
+				"available": true,
+				"estimatedPercentile": 39,
+				"parseColour": "green",
+				"medianDps": 32989,
+				"top1PercentDps": 45925,
+				"rankedKillsForJob": 2500,
+				"bestInWorld": {
+					"name": "P1",
+					"server": "S",
+					"dps": 46189
+				}
+			}
+		}
+	],
+	"restOfParty": [
+		{
+			"name": "Random Pug",
+			"job": "Bard",
+			"dps": 21212,
+			"deaths": 0,
+			"damageTaken": 0
+		}
+	],
+	"comparisonMode": "public-rankings",
+	"groupComparison": {
+		"roster": {
+			"byDpsHighestFirst": [
+				"Zeke Rambo",
+				"Lord Nutz",
+				"Brother Deez"
+			],
+			"byDamageTakenLowestFirst": [
+				"Zeke Rambo",
+				"Lord Nutz",
+				"Brother Deez"
+			],
+			"byDeathsFewestFirst": [
+				"Brother Deez",
+				"Lord Nutz",
+				"Zeke Rambo"
+			],
+			"groupAverageDps": 25333
+		},
+		"wholeParty": {
+			"byDpsHighestFirst": [
+				"Zeke Rambo",
+				"Lord Nutz",
+				"Random Pug",
+				"Brother Deez"
+			],
+			"byDamageTakenLowestFirst": [
+				"Random Pug",
+				"Zeke Rambo",
+				"Lord Nutz",
+				"Brother Deez"
+			],
+			"byDeathsFewestFirst": [
+				"Brother Deez",
+				"Lord Nutz",
+				"Random Pug",
+				"Zeke Rambo"
+			],
+			"groupAverageDps": 24303
+		}
+	},
+	"rival": {
+		"sameDifficulty": {
+			"found": false,
+			"note": "King Ky (sargatanas) not found or private"
+		},
+		"harderDifficulty": {
+			"found": true,
+			"difficulty": 101,
+			"totalKills": 12,
+			"bestDps": 41000,
+			"bestJob": "BlackMage",
+			"bestPercentile": 99,
+			"fastestKill": "6:42"
+		}
+	},
+	"xivanalysis": {
+		"note": "Paste the top xivanalysis suggestions for each roster player here if you want Bro to use them.",
+		"suggestions": {}
+	},
+	"notes": []
+}

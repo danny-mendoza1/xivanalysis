@@ -1,0 +1,12 @@
+{
+  "name": "ff-bro",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Final Fantasy Bro: 2Bro 2Furious - one-fight roast reports from FF Logs",
+  "type": "module",
+  "scripts": {
+    "facts": "node facts.mjs",
+    "render": "node render.mjs",
+    "test": "node --test test/*.test.mjs"
+  }
+}

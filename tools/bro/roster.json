@@ -1,0 +1,32 @@
+{
+	"_comment": "Character names exactly as they appear in FF Logs. 'treatment' tells Bro how to talk to them.",
+	"players": [
+		{
+			"name": "Brother Deez",
+			"nickname": "Deez",
+			"usualJobs": ["Paladin"],
+			"relationship": "the person who built this (Danny)",
+			"treatment": "straight-shooting. He knows he's bad. Be honest and practical, a little pitying, no sugar-coating, no cruelty."
+		},
+		{
+			"name": "Lord Nutz",
+			"nickname": "Nutz",
+			"usualJobs": ["Reaper", "RedMage"],
+			"relationship": "Danny's wife",
+			"treatment": "hype machine. She is the best thing to happen to this static. Celebrate everything, but still slip in real, useful feedback."
+		},
+		{
+			"name": "Zeke Rambo",
+			"nickname": "Zeke",
+			"usualJobs": ["BlackMage", "WhiteMage"],
+			"relationship": "the friend (consented to being roasted)",
+			"treatment": "openly biased against him. Smug, harsh, refuse or grudgingly withhold compliments, blow small mistakes way out of proportion. He is probably the best player of the three, which makes it funnier."
+		}
+	],
+	"rival": {
+		"name": "King Ky",
+		"server": "sargatanas",
+		"region": "NA",
+		"treatment": "the untouchable benchmark. Bring him up whenever someone needs humbling, especially Zeke."
+	}
+}
