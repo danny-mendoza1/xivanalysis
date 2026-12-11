@@ -1,5 +1,5 @@
 {
-	"generatedAt": "2026-12-11T01:07:43.793Z",
+	"generatedAt": "2026-12-11T01:13:34.793Z",
 	"source": {
 		"reportCode": "AAAAAAAAAAAAAAAA",
 		"fightId": 5,
@@ -32,7 +32,8 @@
 			"roster": {
 				"nickname": "Deez",
 				"relationship": "the person who built this (Danny)",
-				"treatment": "straight-shooting. He knows he's bad. Be honest and practical, a little pitying, no sugar-coating, no cruelty."
+				"treatment": "straight-shooting. He knows he's bad. Be honest and practical, a little pitying, no sugar-coating, no cruelty.",
+				"maxGrade": null
 			},
 			"publicComparison": {
 				"available": true,
@@ -46,6 +47,97 @@
 					"server": "S",
 					"dps": 30793
 				}
+			},
+			"breakdown": {
+				"topDamageAbilities": [
+					{
+						"name": "Atonement",
+						"total": 900000,
+						"sharePercent": 21.8,
+						"hits": null
+					},
+					{
+						"name": "Royal Authority",
+						"total": 700000,
+						"sharePercent": 16.9,
+						"hits": null
+					},
+					{
+						"name": "Holy Spirit",
+						"total": 650000,
+						"sharePercent": 15.7,
+						"hits": null
+					},
+					{
+						"name": "Confiteor",
+						"total": 600000,
+						"sharePercent": 14.5,
+						"hits": null
+					},
+					{
+						"name": "Goring Blade",
+						"total": 400000,
+						"sharePercent": 9.7,
+						"hits": null
+					},
+					{
+						"name": "Fast Blade",
+						"total": 350000,
+						"sharePercent": 8.5,
+						"hits": null
+					},
+					{
+						"name": "Riot Blade",
+						"total": 330000,
+						"sharePercent": 8,
+						"hits": null
+					},
+					{
+						"name": "Circle of Scorn",
+						"total": 200000,
+						"sharePercent": 4.8,
+						"hits": null
+					}
+				],
+				"casts": [
+					{
+						"name": "Holy Spirit",
+						"casts": 14
+					},
+					{
+						"name": "Fast Blade",
+						"casts": 12
+					},
+					{
+						"name": "Riot Blade",
+						"casts": 12
+					},
+					{
+						"name": "Royal Authority",
+						"casts": 11
+					},
+					{
+						"name": "Atonement",
+						"casts": 10
+					},
+					{
+						"name": "Fight or Flight",
+						"casts": 4
+					},
+					{
+						"name": "Sheltron",
+						"casts": 3
+					},
+					{
+						"name": "Requiescat",
+						"casts": 2
+					}
+				]
+			},
+			"grading": {
+				"baselineScore": 67,
+				"maxGrade": null,
+				"howBaselineWorks": "55 + 0.45 x public percentile (or group standing if no public data), minus 8 per death. Bro may adjust by up to 10 points with a reason."
 			}
 		},
 		{
@@ -62,7 +154,8 @@
 			"roster": {
 				"nickname": "Nutz",
 				"relationship": "Danny's wife",
-				"treatment": "hype machine. She is the best thing to happen to this static. Celebrate everything, but still slip in real, useful feedback."
+				"treatment": "hype machine. She is the best thing to happen to this static. Celebrate everything, but still slip in real, useful feedback.",
+				"maxGrade": null
 			},
 			"publicComparison": {
 				"available": true,
@@ -76,6 +169,97 @@
 					"server": "S",
 					"dps": 41990
 				}
+			},
+			"breakdown": {
+				"topDamageAbilities": [
+					{
+						"name": "Gibbet",
+						"total": 1600000,
+						"sharePercent": 20.4,
+						"hits": null
+					},
+					{
+						"name": "Gallows",
+						"total": 1550000,
+						"sharePercent": 19.7,
+						"hits": null
+					},
+					{
+						"name": "Cross Reaping",
+						"total": 1300000,
+						"sharePercent": 16.6,
+						"hits": null
+					},
+					{
+						"name": "Void Reaping",
+						"total": 1250000,
+						"sharePercent": 15.9,
+						"hits": null
+					},
+					{
+						"name": "Communio",
+						"total": 900000,
+						"sharePercent": 11.5,
+						"hits": null
+					},
+					{
+						"name": "Plentiful Harvest",
+						"total": 500000,
+						"sharePercent": 6.4,
+						"hits": null
+					},
+					{
+						"name": "Slice",
+						"total": 450000,
+						"sharePercent": 5.7,
+						"hits": null
+					},
+					{
+						"name": "Harvest Moon",
+						"total": 300000,
+						"sharePercent": 3.8,
+						"hits": null
+					}
+				],
+				"casts": [
+					{
+						"name": "Slice",
+						"casts": 16
+					},
+					{
+						"name": "Waxing Slice",
+						"casts": 15
+					},
+					{
+						"name": "Infernal Slice",
+						"casts": 15
+					},
+					{
+						"name": "Gibbet",
+						"casts": 11
+					},
+					{
+						"name": "Gallows",
+						"casts": 11
+					},
+					{
+						"name": "Gluttony",
+						"casts": 5
+					},
+					{
+						"name": "Enshroud",
+						"casts": 4
+					},
+					{
+						"name": "Arcane Circle",
+						"casts": 3
+					}
+				]
+			},
+			"grading": {
+				"baselineScore": 74,
+				"maxGrade": null,
+				"howBaselineWorks": "55 + 0.45 x public percentile (or group standing if no public data), minus 8 per death. Bro may adjust by up to 10 points with a reason."
 			}
 		},
 		{
@@ -97,7 +281,8 @@
 			"roster": {
 				"nickname": "Zeke",
 				"relationship": "the friend (consented to being roasted)",
-				"treatment": "openly biased against him. Smug, harsh, refuse or grudgingly withhold compliments, blow small mistakes way out of proportion. He is probably the best player of the three, which makes it funnier."
+				"treatment": "openly biased against him. Smug, harsh, refuse or grudgingly withhold compliments, blow small mistakes way out of proportion. He is probably the best player of the three, which makes it funnier.",
+				"maxGrade": "B+"
 			},
 			"publicComparison": {
 				"available": true,
@@ -111,6 +296,97 @@
 					"server": "S",
 					"dps": 46189
 				}
+			},
+			"breakdown": {
+				"topDamageAbilities": [
+					{
+						"name": "Fire IV",
+						"total": 4200000,
+						"sharePercent": 43.8,
+						"hits": null
+					},
+					{
+						"name": "Xenoglossy",
+						"total": 1500000,
+						"sharePercent": 15.6,
+						"hits": null
+					},
+					{
+						"name": "Despair",
+						"total": 1100000,
+						"sharePercent": 11.5,
+						"hits": null
+					},
+					{
+						"name": "Flare Star",
+						"total": 900000,
+						"sharePercent": 9.4,
+						"hits": null
+					},
+					{
+						"name": "Paradox",
+						"total": 800000,
+						"sharePercent": 8.3,
+						"hits": null
+					},
+					{
+						"name": "Thunder III",
+						"total": 600000,
+						"sharePercent": 6.3,
+						"hits": null
+					},
+					{
+						"name": "Blizzard III",
+						"total": 300000,
+						"sharePercent": 3.1,
+						"hits": null
+					},
+					{
+						"name": "Fire III",
+						"total": 200000,
+						"sharePercent": 2.1,
+						"hits": null
+					}
+				],
+				"casts": [
+					{
+						"name": "Fire IV",
+						"casts": 58
+					},
+					{
+						"name": "Paradox",
+						"casts": 9
+					},
+					{
+						"name": "Blizzard III",
+						"casts": 8
+					},
+					{
+						"name": "Despair",
+						"casts": 6
+					},
+					{
+						"name": "Xenoglossy",
+						"casts": 5
+					},
+					{
+						"name": "Flare Star",
+						"casts": 5
+					},
+					{
+						"name": "Ley Lines",
+						"casts": 2
+					},
+					{
+						"name": "Manafont",
+						"casts": 2
+					}
+				]
+			},
+			"grading": {
+				"baselineScore": 65,
+				"maxGrade": "B+",
+				"howBaselineWorks": "55 + 0.45 x public percentile (or group standing if no public data), minus 8 per death. Bro may adjust by up to 10 points with a reason."
 			}
 		}
 	],

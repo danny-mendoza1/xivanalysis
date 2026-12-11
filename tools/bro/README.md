@@ -5,7 +5,15 @@ One-page roast reports for a single FF Logs pull, for Brother Deez, Lord Nutz an
 The numbers come from code, not the AI:
 1. `facts.mjs` pulls one fight from FF Logs (private reports are fine) and writes a facts JSON.
 2. Claude reads the facts JSON with `persona.md` and writes Bro's verdict as JSON.
-3. `render.mjs` turns facts + verdict into a one-page PDF.
+3. `render.mjs` turns facts + verdict into a PDF: a cover page with everyone's grade and roast, then one
+   coaching page per person (focus on this first, what you did well, what you did poorly, ability and cast breakdown).
+
+## Grades
+
+Everyone gets a score out of 100 and a letter grade. The script computes a data-only baseline
+(55 + 0.45 × estimated public percentile, or group standing when there's no public data, minus 8 per death).
+Bro can move it up to 10 points either way. The letter is always derived from the score in code, and
+`maxGrade` in `roster.json` caps a player (Zeke is capped at B+, enforced in `template.mjs`, so the AI can't override it).
 
 ## Before raid (once)
 
@@ -23,13 +31,15 @@ node facts.mjs "https://www.fflogs.com/reports/<code>?fight=<id>"
 This writes `out/<code>-<fight>.json`. Give that file to Claude in the project
 ("Bro this one"), optionally with xivanalysis's top suggestions for each person
 pasted in. Claude writes the verdict and sends back the PDF.
+xivanalysis suggestions make the coaching much sharper, so they're worth pasting.
 
 To render yourself: `node render.mjs out/<file>.json verdict.json` (needs Playwright with Chromium).
 
 ## What's in the facts
 
 - The fight: encounter, Normal or Savage, kill or wipe, duration, boss HP left.
-- For each roster player: DPS, active time, damage taken and deaths (with what killed them).
+- For each roster player: DPS, active time, damage taken, deaths (with what killed them), damage share by ability,
+  cast counts, and the baseline score.
 - **Public comparison:** FF Logs never ranks private reports, so the script samples the public
   DPS rankings for that encounter and job at several percentiles and places each player on that curve.
   It's an estimate (raw DPS, kills only). If FF Logs has no rankings, `comparisonMode` is `group-only`

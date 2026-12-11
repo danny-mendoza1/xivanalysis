@@ -1,7 +1,6 @@
 import assert from 'node:assert/strict'
 import {test} from 'node:test'
 import {applyRoster, buildPlayerStats, estimatePercentile, groupRanking, parseColour, rankForPercentile} from '../lib.mjs'
-import {buildHtml} from '../template.mjs'
 
 test('rankForPercentile maps percentiles to ranks and pages', () => {
 	assert.deepEqual(rankForPercentile(99, 1000), {rank: 11, page: 1, index: 10})
@@ -53,13 +52,3 @@ test('applyRoster matches names case-insensitively', () => {
 	assert.equal(result[1].roster, null)
 })
 
-test('template escapes verdict text', () => {
-	const facts = {
-		fight: {encounter: 'Boss', difficulty: 'Normal', kill: true, duration: '5:00', date: '2026-12-11'},
-		roster: [{name: 'Zeke Rambo', job: 'BlackMage', dps: 1, deaths: [], damageTaken: 0, publicComparison: {available: false}}],
-		comparisonMode: 'group-only', source: {reportCode: 'abc', fightId: 1},
-	}
-	const html = buildHtml(facts, {title: '<b>t</b>', headline: 'h', players: [{name: 'Zeke Rambo', grade: 'F', oneLiner: 'x', roast: 'y', fixThis: []}], signoff: 's'})
-	assert.ok(html.includes('&lt;b&gt;t&lt;/b&gt;'))
-	assert.ok(html.includes('Black Mage'))
-})

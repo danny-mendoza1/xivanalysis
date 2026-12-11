@@ -9,8 +9,8 @@ import {dirname, join} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {graphql} from '../fflogs-v2-proxy/v2.mjs'
 import {
-	CURVE_PERCENTILES, applyRoster, buildPlayerStats, estimatePercentile,
-	formatDuration, groupRanking, parseColour, rankForPercentile,
+	CURVE_PERCENTILES, applyRoster, baselineScore, buildPlayerStats, castCounts, estimatePercentile,
+	formatDuration, groupRanking, parseColour, rankForPercentile, topAbilities,
 } from './lib.mjs'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
@@ -68,6 +68,17 @@ async function loadTables(code, fightId) {
 	const report = data.reportData.report
 	const unwrap = table => table?.data ?? table
 	return {damageDone: unwrap(report.damageDone), damageTaken: unwrap(report.damageTaken), deaths: unwrap(report.deaths)}
+}
+
+async function loadPlayerBreakdown(code, fightId, playerId) {
+	const data = await graphql(`
+		query($code: String!, $fight: [Int]!, $source: Int!) { reportData { report(code: $code) {
+			damage: table(dataType: DamageDone, fightIDs: $fight, sourceID: $source)
+			casts: table(dataType: Casts, fightIDs: $fight, sourceID: $source)
+		} } }`, {code, fight: [fightId], source: playerId})
+	const report = data.reportData.report
+	const unwrap = table => table?.data ?? table
+	return {topDamageAbilities: topAbilities(unwrap(report.damage)), casts: castCounts(unwrap(report.casts))}
 }
 
 const RANKINGS_QUERY = `
@@ -156,6 +167,16 @@ for (const player of rosterPlayers) {
 			bestInWorld: curve.topParse,
 		}
 		: {available: false}
+}
+const rosterDpsOrder = groupRanking(rosterPlayers).byDpsHighestFirst
+for (const player of rosterPlayers) {
+	player.breakdown = await attempt(`Ability breakdown for ${player.name}`,
+		() => loadPlayerBreakdown(code, fight.id, player.id))
+	player.grading = {
+		baselineScore: baselineScore(player, rosterDpsOrder),
+		maxGrade: player.roster.maxGrade,
+		howBaselineWorks: '55 + 0.45 x public percentile (or group standing if no public data), minus 8 per death. Bro may adjust by up to 10 points with a reason.',
+	}
 }
 if (!fight.kill) {
 	notes.push('This pull was a wipe. Public rankings only include kills, so percentiles are rough.')

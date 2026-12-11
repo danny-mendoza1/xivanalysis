@@ -112,8 +112,81 @@ export function applyRoster(stats, roster) {
 		return {
 			...player,
 			roster: entry
-				? {nickname: entry.nickname, relationship: entry.relationship, treatment: entry.treatment}
+				? {nickname: entry.nickname, relationship: entry.relationship, treatment: entry.treatment, maxGrade: entry.maxGrade ?? null}
 				: null,
 		}
 	})
+}
+
+// ----- Grades -----
+
+/** Score floor for each letter grade (US-style). */
+export const GRADE_SCALE = [
+	['A+', 97], ['A', 93], ['A-', 90],
+	['B+', 87], ['B', 83], ['B-', 80],
+	['C+', 77], ['C', 73], ['C-', 70],
+	['D+', 67], ['D', 63], ['D-', 60],
+	['F', 0],
+]
+
+/** Highest score that still earns a given letter (e.g. 'B+' -> 89). */
+export function maxScoreFor(letter) {
+	const index = GRADE_SCALE.findIndex(([grade]) => grade === letter)
+	if (index === -1) { return 100 }
+	return index === 0 ? 100 : GRADE_SCALE[index - 1][1] - 1
+}
+
+export function scoreToGrade(score) {
+	return GRADE_SCALE.find(([, floor]) => score >= floor)[0]
+}
+
+/**
+ * Final, enforced grade: clamp the score to 0-100 and to the player's
+ * roster cap (maxGrade), then derive the letter from the score so the two
+ * always agree.
+ */
+export function enforceGrade(score, maxGrade) {
+	let value = Math.round(Math.min(100, Math.max(0, Number(score) || 0)))
+	const capped = maxGrade != null && value > maxScoreFor(maxGrade)
+	if (capped) { value = maxScoreFor(maxGrade) }
+	return {score: value, grade: scoreToGrade(value), capped}
+}
+
+/**
+ * Data-only starting point for Bro's score (0-100).
+ * Public percentile p maps to 55 + 0.45p, so a grey 0th parse is an F (55),
+ * the median is a C+ (77), 75th is a B+ (89) and 99th is an A+ (99).
+ * With no public data, group standing is used instead (best 85, worst 70).
+ * Each death costs 8 points.
+ */
+export function baselineScore(player, groupDpsHighestFirst) {
+	const percentile = player.publicComparison?.estimatedPercentile
+	let base
+	if (percentile != null) {
+		base = Math.round(55 + 0.45 * percentile)
+	} else {
+		const position = groupDpsHighestFirst.indexOf(player.name)
+		const count = groupDpsHighestFirst.length
+		base = count <= 1 ? 78 : Math.round(85 - (15 * position) / (count - 1))
+	}
+	return Math.max(0, Math.min(100, base - 8 * player.deaths.length))
+}
+
+/** Top entries of a per-player ability table, with share of the player's total. */
+export function topAbilities(table, limit = 8) {
+	const entries = [...(table?.entries ?? [])].sort((a, b) => (b.total ?? 0) - (a.total ?? 0))
+	const total = entries.reduce((sum, entry) => sum + (entry.total ?? 0), 0)
+	return entries.slice(0, limit).map(entry => ({
+		name: entry.name,
+		total: entry.total ?? 0,
+		sharePercent: total > 0 ? Math.round(1000 * (entry.total ?? 0) / total) / 10 : 0,
+		hits: entry.hitCount ?? null,
+	}))
+}
+
+export function castCounts(table, limit = 15) {
+	return [...(table?.entries ?? [])]
+		.sort((a, b) => (b.total ?? 0) - (a.total ?? 0))
+		.slice(0, limit)
+		.map(entry => ({name: entry.name, casts: entry.total ?? 0}))
 }

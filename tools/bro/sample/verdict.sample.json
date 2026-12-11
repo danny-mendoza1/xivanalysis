@@ -4,26 +4,73 @@
 	"players": [
 		{
 			"name": "Lord Nutz",
-			"grade": "A",
+			"score": 82,
 			"oneLiner": "Reaper royalty. The scythe fears HER.",
-			"roast": "28,000 DPS, zero deaths, and 180k damage taken. That's a woman who looked at the floor mechanics and said 'not today.' A 42nd percentile on a public curve full of sweaty try-hards is basically a gold parse in Bro math.",
-			"fixThis": ["You're about 2,000 DPS off the job median. Line up your Enshrouds with raid buffs and you're purple.", "Keep that 100% uptime energy for the burst windows too."]
+			"summaryRoast": "28,000 DPS, zero deaths and only 180k damage taken. A 42nd percentile on a curve full of sweaty try-hards is basically gold in Bro math, so Bro bumped her up 8 points out of pure respect.",
+			"coaching": {
+				"didWell": [
+					"Zero deaths and the lowest damage taken of the crew after Zeke (180k). You were exactly where you needed to be.",
+					"3 Arcane Circles in a 5:30 fight is every single one available. Your party's burst windows thank you.",
+					"Gibbet and Gallows are an even 11 and 11, so your positionals were alternating cleanly."
+				],
+				"didPoorly": [
+					"About 2,000 DPS under the public Reaper median (29,990). It's not you, it's what you're doing inside burst.",
+					"Only 4 Enshrouds. With 3 Arcane Circles you want each one paired with a double Enshroud.",
+					"Plentiful Harvest is only 6.4% of your damage. That looks like it's drifting outside your buff windows."
+				],
+				"focusFirst": {
+					"what": "Pool your Shroud gauge so every Arcane Circle gets two Enshrouds.",
+					"why": "Enshroud is where Reaper's big hits live (Void and Cross Reaping, Communio). One extra per buff window is most of that 2,000 DPS gap to the median.",
+					"how": "About 15 seconds before Arcane Circle comes back, stop spending Shroud. Open with Arcane Circle into Plentiful Harvest into Enshroud, then Enshroud again as soon as you can."
+				}
+			}
 		},
 		{
 			"name": "Brother Deez",
-			"grade": "C",
+			"score": 68,
 			"oneLiner": "Tanked 1.1 million damage. Most of it on purpose, probably.",
-			"roast": "18,000 DPS on Paladin puts you in the 27th percentile, which is green, which is the colour of a beginner's lightsaber. But you didn't die, and you held the boss for 5:30 while taking 1.1M to the face. Bro respects the sponge.",
-			"fixThis": ["Your activeTime shows downtime. Keep pressing buttons while you move, the boss isn't going to tank itself.", "1.1M damage taken is a lot. Rotate your mitigation before the tankbusters, not after."]
+			"summaryRoast": "18,000 DPS puts you at the 27th percentile, which is green, the colour of a beginner's lightsaber. But you didn't die and you held the boss for 5:30, and Bro respects the sponge.",
+			"coaching": {
+				"didWell": [
+					"Zero deaths while eating 1.1M damage. The boss went where you pointed it and stayed there.",
+					"Atonement is your top damage source at 21.8%, so you were cashing in your Royal Authority procs.",
+					"97% active time. You kept pressing buttons."
+				],
+				"didPoorly": [
+					"4 Fight or Flights in 5:30. It's on a 60-second cooldown, so that looks like 1 or 2 missing. Every missing one is a lost burst window.",
+					"Only 2 Requiescats. That's your Confiteor combo and the strongest thing you do. There was room for at least one more.",
+					"3 Sheltrons for 1.1M damage taken. You're sitting on Oath gauge while getting hit."
+				],
+				"focusFirst": {
+					"what": "Press Fight or Flight and Requiescat every time they come off cooldown.",
+					"why": "They're your two biggest DPS cooldowns. Missing 1 to 2 of each in a 5:30 fight is the single biggest reason you're 4,000 DPS under the Paladin median (21,993).",
+					"how": "Put both on a hotbar spot you can see and hit them together roughly every 60 seconds. Don't save them for 'a good moment'. On cooldown IS the good moment."
+				}
+			}
 		},
 		{
 			"name": "Zeke Rambo",
-			"grade": "D",
+			"score": 58,
 			"oneLiner": "Top DPS of the crew. Still the worst person here.",
-			"roast": "Yes, 30,000 DPS was the highest of the three. Know what wasn't? Being alive at 5:01, when Sadistic Screech folded you like a lawn chair. The only Black Mage in history to Ley Lines into a grave. 39th percentile, Zeke. Lord Nutz out-parsed you on a job she plays for fun.",
-			"fixThis": ["Learn what Sadistic Screech does. It's literally in the name.", "Dead Black Mages do 0 DPS. Bro did that math for free."]
+			"summaryRoast": "Yes, 30,000 DPS was the highest of the three. Know what wasn't? Being alive at 5:01, when Sadistic Screech folded you like a lawn chair. Bro knocked off 7 points for making him watch.",
+			"coaching": {
+				"didWell": [
+					"30,000 DPS, the highest of the crew. Bro is legally required to say that, and now he has.",
+					"58 Fire IVs. You can, in fact, press one button repeatedly. Bro is so proud."
+				],
+				"didPoorly": [
+					"Died at 5:01 to Sadistic Screech. The fight was 5:30, so that's 29 seconds of a Black Mage doing exactly 0 DPS.",
+					"2 Ley Lines in 5:30 on a 120-second cooldown. That looks like one left on the bar. A whole minute of your own buff, gone.",
+					"2 Manafonts. That's another free Fire phase you didn't take, and Lord Nutz used every one of her cooldowns."
+				],
+				"focusFirst": {
+					"what": "Stop dying to Sadistic Screech.",
+					"why": "Death is the biggest DPS loss in the game. 29 seconds of nothing at 30,000 DPS is about 870,000 damage. That's more than Brother Deez's entire Royal Authority output.",
+					"how": "Learn where Sadistic Screech hits, and save a movement tool (Aetherial Manipulation or Between the Lines) for it. When in doubt, move out of the scary thing. It's in the name, Zeke."
+				}
+			}
 		}
 	],
-	"kingKy": "King Ky has 12 SAVAGE kills of this fight and pulled 41,000 DPS on Black Mage. That's 11,000 more than Zeke, on the hard version, while staying alive. Zeke, the king has spoken.",
+	"kingKy": "King Ky has 12 SAVAGE kills of this fight and pulled 41,000 DPS on Black Mage. That's 11,000 more than Zeke, on the hard version, and alive. Zeke, the king has spoken.",
 	"signoff": "Stay hydrated. Stay parsing. Stay better than Zeke. — Bro"
 }

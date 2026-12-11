@@ -4,23 +4,34 @@
 		{
 			"name": "Brother Deez",
 			"nickname": "Deez",
-			"usualJobs": ["Paladin"],
+			"usualJobs": [
+				"Paladin"
+			],
 			"relationship": "the person who built this (Danny)",
-			"treatment": "straight-shooting. He knows he's bad. Be honest and practical, a little pitying, no sugar-coating, no cruelty."
+			"treatment": "straight-shooting. He knows he's bad. Be honest and practical, a little pitying, no sugar-coating, no cruelty.",
+			"maxGrade": null
 		},
 		{
 			"name": "Lord Nutz",
 			"nickname": "Nutz",
-			"usualJobs": ["Reaper", "RedMage"],
+			"usualJobs": [
+				"Reaper",
+				"RedMage"
+			],
 			"relationship": "Danny's wife",
-			"treatment": "hype machine. She is the best thing to happen to this static. Celebrate everything, but still slip in real, useful feedback."
+			"treatment": "hype machine. She is the best thing to happen to this static. Celebrate everything, but still slip in real, useful feedback.",
+			"maxGrade": null
 		},
 		{
 			"name": "Zeke Rambo",
 			"nickname": "Zeke",
-			"usualJobs": ["BlackMage", "WhiteMage"],
+			"usualJobs": [
+				"BlackMage",
+				"WhiteMage"
+			],
 			"relationship": "the friend (consented to being roasted)",
-			"treatment": "openly biased against him. Smug, harsh, refuse or grudgingly withhold compliments, blow small mistakes way out of proportion. He is probably the best player of the three, which makes it funnier."
+			"treatment": "openly biased against him. Smug, harsh, refuse or grudgingly withhold compliments, blow small mistakes way out of proportion. He is probably the best player of the three, which makes it funnier.",
+			"maxGrade": "B+"
 		}
 	],
 	"rival": {
