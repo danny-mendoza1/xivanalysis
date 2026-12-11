@@ -1,5 +1,5 @@
 {
-	"generatedAt": "2026-12-11T01:13:34.793Z",
+	"generatedAt": "2026-12-11T01:24:22.677Z",
 	"source": {
 		"reportCode": "AAAAAAAAAAAAAAAA",
 		"fightId": 5,
@@ -14,7 +14,7 @@
 		"duration": "5:30",
 		"bossHpRemainingPercent": 0,
 		"lastPhase": 1,
-		"partySize": 4,
+		"partySize": 5,
 		"date": "2025-12-11"
 	},
 	"roster": [
@@ -47,6 +47,18 @@
 					"server": "S",
 					"dps": 30793
 				}
+			},
+			"party": {
+				"partyDpsRank": 5,
+				"partySize": 5,
+				"isTopDps": false,
+				"topDps": {
+					"name": "Pyro Pete",
+					"job": "BlackMage",
+					"dps": 31000
+				},
+				"dpsGapToTop": 13000,
+				"sameJobInParty": []
 			},
 			"breakdown": {
 				"topDamageAbilities": [
@@ -170,6 +182,18 @@
 					"dps": 41990
 				}
 			},
+			"party": {
+				"partyDpsRank": 3,
+				"partySize": 5,
+				"isTopDps": false,
+				"topDps": {
+					"name": "Pyro Pete",
+					"job": "BlackMage",
+					"dps": 31000
+				},
+				"dpsGapToTop": 3000,
+				"sameJobInParty": []
+			},
 			"breakdown": {
 				"topDamageAbilities": [
 					{
@@ -281,7 +305,7 @@
 			"roster": {
 				"nickname": "Zeke",
 				"relationship": "the friend (consented to being roasted)",
-				"treatment": "openly biased against him. Smug, harsh, refuse or grudgingly withhold compliments, blow small mistakes way out of proportion. He is probably the best player of the three, which makes it funnier.",
+				"treatment": "openly biased against him, but only about his gameplay, never about him as a person. Smug and harsh, grudging or withheld compliments, tiny mistakes blown way out of proportion. Harp on him not being #1 DPS in the party, and go extra hard if another player on his job out-DPSed him. He is probably the best player of the three, which makes it funnier.",
 				"maxGrade": "B+"
 			},
 			"publicComparison": {
@@ -296,6 +320,26 @@
 					"server": "S",
 					"dps": 46189
 				}
+			},
+			"party": {
+				"partyDpsRank": 2,
+				"partySize": 5,
+				"isTopDps": false,
+				"topDps": {
+					"name": "Pyro Pete",
+					"job": "BlackMage",
+					"dps": 31000
+				},
+				"dpsGapToTop": 1000,
+				"sameJobInParty": [
+					{
+						"name": "Pyro Pete",
+						"dps": 31000,
+						"deaths": 0,
+						"outDpsedThisPlayer": true,
+						"dpsDifference": 1000
+					}
+				]
 			},
 			"breakdown": {
 				"topDamageAbilities": [
@@ -392,7 +436,14 @@
 	],
 	"restOfParty": [
 		{
-			"name": "Random Pug",
+			"name": "Pyro Pete",
+			"job": "BlackMage",
+			"dps": 31000,
+			"deaths": 0,
+			"damageTaken": 0
+		},
+		{
+			"name": "Arrow Andy",
 			"job": "Bard",
 			"dps": 21212,
 			"deaths": 0,
@@ -421,13 +472,15 @@
 		},
 		"wholeParty": {
 			"byDpsHighestFirst": [
+				"Pyro Pete",
 				"Zeke Rambo",
 				"Lord Nutz",
-				"Random Pug",
+				"Arrow Andy",
 				"Brother Deez"
 			],
 			"byDamageTakenLowestFirst": [
-				"Random Pug",
+				"Pyro Pete",
+				"Arrow Andy",
 				"Zeke Rambo",
 				"Lord Nutz",
 				"Brother Deez"
@@ -435,10 +488,11 @@
 			"byDeathsFewestFirst": [
 				"Brother Deez",
 				"Lord Nutz",
-				"Random Pug",
+				"Pyro Pete",
+				"Arrow Andy",
 				"Zeke Rambo"
 			],
-			"groupAverageDps": 24303
+			"groupAverageDps": 25642
 		}
 	},
 	"rival": {
@@ -451,7 +505,7 @@
 			"difficulty": 101,
 			"totalKills": 12,
 			"bestDps": 41000,
-			"bestJob": "BlackMage",
+			"bestJob": "Samurai",
 			"bestPercentile": 99,
 			"fastestKill": "6:42"
 		}

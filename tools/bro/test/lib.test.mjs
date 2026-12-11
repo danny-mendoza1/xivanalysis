@@ -52,3 +52,19 @@ test('applyRoster matches names case-insensitively', () => {
 	assert.equal(result[1].roster, null)
 })
 
+
+test('partyStanding finds the top DPS and same-job rivals', async () => {
+	const {partyStanding} = await import('../lib.mjs')
+	const stats = [
+		{name: 'Zeke Rambo', job: 'BlackMage', dps: 30000, deaths: [{}]},
+		{name: 'Pyro Pete', job: 'BlackMage', dps: 31000, deaths: []},
+		{name: 'Lord Nutz', job: 'Reaper', dps: 28000, deaths: []},
+	]
+	const zeke = partyStanding(stats[0], stats)
+	assert.equal(zeke.partyDpsRank, 2)
+	assert.equal(zeke.isTopDps, false)
+	assert.equal(zeke.topDps.name, 'Pyro Pete')
+	assert.equal(zeke.dpsGapToTop, 1000)
+	assert.deepEqual(zeke.sameJobInParty, [{name: 'Pyro Pete', dps: 31000, deaths: 0, outDpsedThisPlayer: true, dpsDifference: 1000}])
+	assert.deepEqual(partyStanding(stats[2], stats).sameJobInParty, [])
+})

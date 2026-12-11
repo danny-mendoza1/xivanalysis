@@ -190,3 +190,29 @@ export function castCounts(table, limit = 15) {
 		.slice(0, limit)
 		.map(entry => ({name: entry.name, casts: entry.total ?? 0}))
 }
+
+/**
+ * Where a player stands in the whole party by DPS, and how they did against
+ * anyone else on the same job (prime roast material).
+ */
+export function partyStanding(player, allStats) {
+	const ordered = [...allStats].sort((a, b) => b.dps - a.dps)
+	const top = ordered[0]
+	const rank = ordered.findIndex(candidate => candidate.name === player.name) + 1
+	return {
+		partyDpsRank: rank,
+		partySize: ordered.length,
+		isTopDps: rank === 1,
+		topDps: top ? {name: top.name, job: top.job, dps: top.dps} : null,
+		dpsGapToTop: top ? top.dps - player.dps : 0,
+		sameJobInParty: allStats
+			.filter(other => other.name !== player.name && other.job === player.job)
+			.map(other => ({
+				name: other.name,
+				dps: other.dps,
+				deaths: other.deaths.length,
+				outDpsedThisPlayer: other.dps > player.dps,
+				dpsDifference: other.dps - player.dps,
+			})),
+	}
+}

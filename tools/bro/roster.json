@@ -5,7 +5,8 @@
 			"name": "Brother Deez",
 			"nickname": "Deez",
 			"usualJobs": [
-				"Paladin"
+				"Paladin",
+				"Astrologian"
 			],
 			"relationship": "the person who built this (Danny)",
 			"treatment": "straight-shooting. He knows he's bad. Be honest and practical, a little pitying, no sugar-coating, no cruelty.",
@@ -30,7 +31,7 @@
 				"WhiteMage"
 			],
 			"relationship": "the friend (consented to being roasted)",
-			"treatment": "openly biased against him. Smug, harsh, refuse or grudgingly withhold compliments, blow small mistakes way out of proportion. He is probably the best player of the three, which makes it funnier.",
+			"treatment": "openly biased against him, but only about his gameplay, never about him as a person. Smug and harsh, grudging or withheld compliments, tiny mistakes blown way out of proportion. Harp on him not being #1 DPS in the party, and go extra hard if another player on his job out-DPSed him. He is probably the best player of the three, which makes it funnier.",
 			"maxGrade": "B+"
 		}
 	],

@@ -1,5 +1,5 @@
 {
-	"title": "SAMPLE (fake data): Vamp Fatale Gets Bodied, Zeke Gets Exposed",
+	"title": "SAMPLE (fake data): Vamp Fatale Gets Bodied, Zeke Gets Out-Fired",
 	"headline": "A clean 5:30 kill on Normal, which Bro would describe as 'the bare minimum, but with feelings.'",
 	"players": [
 		{
@@ -29,7 +29,7 @@
 			"name": "Brother Deez",
 			"score": 68,
 			"oneLiner": "Tanked 1.1 million damage. Most of it on purpose, probably.",
-			"summaryRoast": "18,000 DPS puts you at the 27th percentile, which is green, the colour of a beginner's lightsaber. But you didn't die and you held the boss for 5:30, and Bro respects the sponge.",
+			"summaryRoast": "18,000 DPS puts you at the 27th percentile and #5 out of 5 in the party, which is green, the colour of a beginner's lightsaber. But you didn't die and you held the boss for 5:30, and Bro respects the sponge.",
 			"coaching": {
 				"didWell": [
 					"Zero deaths while eating 1.1M damage. The boss went where you pointed it and stayed there.",
@@ -51,26 +51,26 @@
 		{
 			"name": "Zeke Rambo",
 			"score": 58,
-			"oneLiner": "Top DPS of the crew. Still the worst person here.",
-			"summaryRoast": "Yes, 30,000 DPS was the highest of the three. Know what wasn't? Being alive at 5:01, when Sadistic Screech folded you like a lawn chair. Bro knocked off 7 points for making him watch.",
+			"oneLiner": "Second-best Black Mage in a party with two Black Mages.",
+			"summaryRoast": "Party DPS rank: #2. Do you know who was #1? Pyro Pete, a random Black Mage, out-DPSed Zeke on his own job by 1,000. Then Zeke died at 5:01 to Sadistic Screech, which Pete somehow managed not to do.",
 			"coaching": {
 				"didWell": [
-					"30,000 DPS, the highest of the crew. Bro is legally required to say that, and now he has.",
+					"30,000 DPS, #2 in the party. Bro is legally required to say that, and now he has.",
 					"58 Fire IVs. You can, in fact, press one button repeatedly. Bro is so proud."
 				],
 				"didPoorly": [
-					"Died at 5:01 to Sadistic Screech. The fight was 5:30, so that's 29 seconds of a Black Mage doing exactly 0 DPS.",
-					"2 Ley Lines in 5:30 on a 120-second cooldown. That looks like one left on the bar. A whole minute of your own buff, gone.",
-					"2 Manafonts. That's another free Fire phase you didn't take, and Lord Nutz used every one of her cooldowns."
+					"Out-DPSed by Pyro Pete, the OTHER Black Mage, by 1,000 DPS. Same job, same fight, same gear tier. Zero excuses.",
+					"Died at 5:01 to Sadistic Screech in a 5:30 fight: 29 seconds of exactly 0 DPS. Pete had 0 deaths.",
+					"2 Ley Lines and 2 Manafonts in 5:30. That looks like one of each left on the bar, while Lord Nutz used every one of her cooldowns."
 				],
 				"focusFirst": {
 					"what": "Stop dying to Sadistic Screech.",
-					"why": "Death is the biggest DPS loss in the game. 29 seconds of nothing at 30,000 DPS is about 870,000 damage. That's more than Brother Deez's entire Royal Authority output.",
-					"how": "Learn where Sadistic Screech hits, and save a movement tool (Aetherial Manipulation or Between the Lines) for it. When in doubt, move out of the scary thing. It's in the name, Zeke."
+					"why": "29 seconds dead at 30,000 DPS is about 870,000 damage. Stay alive and you're comfortably ahead of Pyro Pete, and Bro never has to say his name again.",
+					"how": "Learn where Sadistic Screech hits and save a movement tool (Aetherial Manipulation or Between the Lines) for it. Then use Ley Lines and Manafont on cooldown so Pete can't keep up."
 				}
 			}
 		}
 	],
-	"kingKy": "King Ky has 12 SAVAGE kills of this fight and pulled 41,000 DPS on Black Mage. That's 11,000 more than Zeke, on the hard version, and alive. Zeke, the king has spoken.",
-	"signoff": "Stay hydrated. Stay parsing. Stay better than Zeke. — Bro"
+	"kingKy": "King Ky has 12 SAVAGE kills of this fight and pulled 41,000 DPS on Samurai. Different job? Doesn't matter. That's 11,000 more than Zeke, on the hard version, and alive. The king has spoken.",
+	"signoff": "Stay hydrated. Stay parsing. Stay ahead of Pyro Pete. — Bro"
 }

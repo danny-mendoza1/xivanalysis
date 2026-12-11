@@ -10,7 +10,7 @@ import {fileURLToPath} from 'node:url'
 import {graphql} from '../fflogs-v2-proxy/v2.mjs'
 import {
 	CURVE_PERCENTILES, applyRoster, baselineScore, buildPlayerStats, castCounts, estimatePercentile,
-	formatDuration, groupRanking, parseColour, rankForPercentile, topAbilities,
+	formatDuration, groupRanking, parseColour, partyStanding, rankForPercentile, topAbilities,
 } from './lib.mjs'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
@@ -170,6 +170,7 @@ for (const player of rosterPlayers) {
 }
 const rosterDpsOrder = groupRanking(rosterPlayers).byDpsHighestFirst
 for (const player of rosterPlayers) {
+	player.party = partyStanding(player, allStats)
 	player.breakdown = await attempt(`Ability breakdown for ${player.name}`,
 		() => loadPlayerBreakdown(code, fight.id, player.id))
 	player.grading = {
