@@ -1,0 +1,13 @@
+{
+  "name": "fflogs-v2-proxy",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local proxy that serves FF Logs v2 (including private reports) in the v1 shape xivanalysis expects",
+  "type": "module",
+  "engines": {"node": ">=20"},
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test test/*.test.mjs",
+    "compare": "node compare.mjs"
+  }
+}
