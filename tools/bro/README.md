@@ -15,23 +15,35 @@ Everyone gets a score out of 100 and a letter grade. The script computes a data-
 Bro can move it up to 10 points either way. The letter is always derived from the score in code, and
 `maxGrade` in `roster.json` caps a player (Zeke is capped at B+, enforced in `template.mjs`, so the AI can't override it).
 
-## Before raid (once)
+## Setup (once)
 
-- The FF Logs login from `../fflogs-v2-proxy` must work. If you've already opened its `/login`, you're set.
-- Check the names in `roster.json` match the character names in FF Logs exactly.
+- The FF Logs login from `../fflogs-v2-proxy` must work (open its `/login` once).
+- Check the names in `roster.json` match the character names in FF Logs exactly. Any job works.
 
-## After a pull you want roasted
+## Getting a report: the "Bro this pull" button
+
+Run three things (three terminals):
 
 ```bash
-cd tools/bro
-node facts.mjs "https://www.fflogs.com/reports/<code>?fight=<id>"
-# or: node facts.mjs <code> <fightId>      (fight defaults to the last boss pull)
+node tools/fflogs-v2-proxy/server.mjs      # FF Logs proxy, port 8787
+node tools/bro/server.mjs                  # Bro server, port 8790
+pnpm start                                 # xivanalysis, port 3000
 ```
 
-This writes `out/<code>-<fight>.json`. Give that file to Claude in the project
-("Bro this one"), optionally with xivanalysis's top suggestions for each person
-pasted in. Claude writes the verdict and sends back the PDF.
-xivanalysis suggestions make the coaching much sharper, so they're worth pasting.
+Then in xivanalysis open any player on the pull you want, e.g.
+`http://localhost:3000/fflogs/<code>/<fight>/<actor>`, and press **Bro this pull** at the top.
+
+It runs xivanalysis's own analysis for every roster player in that pull (not just the one on screen),
+sends the Checklist and Suggestions to the Bro server, which adds the FF Logs stats and writes
+`tools/bro/out/<code>-<fight>.json`. Drop that file in the Bro chat and Claude sends back the PDF.
+
+The button lives in `src/components/ReportFlow/Bro/` and is added to the analysis page in
+`ReportFlow.tsx`. Set `REACT_APP_BRO_URL` in `.env.local` if you change the Bro server port.
+
+## Without the button
+
+`node facts.mjs "<report URL>?fight=<id>"` still writes a facts file with the stats only (paste
+xivanalysis suggestions in by hand if you want them).
 
 To render yourself: `node render.mjs out/<file>.json verdict.json` (needs Playwright with Chromium).
 
@@ -46,7 +58,8 @@ To render yourself: `node render.mjs out/<file>.json verdict.json` (needs Playwr
   and Bro ranks the crew against each other.
 - **King Ky** (NA, Sargatanas): his best public DPS on this encounter, and on Savage if you ran Normal.
 - The rest of the party, for context.
-- `xivanalysis.suggestions`: empty by default. Paste in the advice you want Bro to use.
+- `xivanalysis.players[name]`: from the button, each checklist rule (name, %, target, passed, description,
+  sub-requirements) and each suggestion (severity, content, why).
 
 `sample/` has a sample report built from fake data.
 

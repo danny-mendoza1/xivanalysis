@@ -16,7 +16,7 @@ import {
 const HERE = dirname(fileURLToPath(import.meta.url))
 const roster = JSON.parse(readFileSync(join(HERE, 'roster.json'), 'utf8'))
 
-function parseInput(args) {
+export function parseInput(args) {
 	const [first, second] = args
 	if (!first) {
 		console.error('Usage: node facts.mjs <fflogs report URL or code> [fightId]')
@@ -163,98 +163,114 @@ async function rivalBest(encounterId, difficulty) {
 	}
 }
 
-const {code, fight: fightArg} = parseInput(process.argv.slice(2))
-const {report, fight, players} = await loadFight(code, fightArg)
-const durationMs = fight.combatTime ?? (fight.endTime - fight.startTime)
-const tables = await loadTables(code, fight.id)
+export async function buildFacts(code, fightArg) {
+	notes.length = 0
+	const {report, fight, players} = await loadFight(code, fightArg)
+	const durationMs = fight.combatTime ?? (fight.endTime - fight.startTime)
+	const tables = await loadTables(code, fight.id)
 
-const allStats = applyRoster(buildPlayerStats({players, ...tables, durationMs}), roster)
-const rosterPlayers = allStats.filter(player => player.roster != null)
-if (rosterPlayers.length === 0) {
-	notes.push('None of the roster names were in this pull. Check roster.json spelling.')
-}
-
-// Public comparison per roster player's job.
-const curvesByJob = new Map()
-for (const player of rosterPlayers) {
-	if (!curvesByJob.has(player.job)) {
-		curvesByJob.set(player.job, await attempt(`Public rankings for ${player.job}`,
-			() => rankingCurve(fight.encounterID, player.job, fight.difficulty)))
+	const allStats = applyRoster(buildPlayerStats({players, ...tables, durationMs}), roster)
+	const rosterPlayers = allStats.filter(player => player.roster != null)
+	if (rosterPlayers.length === 0) {
+		notes.push('None of the roster names were in this pull. Check roster.json spelling.')
 	}
-	const curve = curvesByJob.get(player.job)
-	player.publicComparison = curve
-		? {
-			available: true,
-			estimatedPercentile: estimatePercentile(player.dps, curve.curve),
-			parseColour: parseColour(estimatePercentile(player.dps, curve.curve)),
-			medianDps: curve.curve.find(point => point.percentile === 50)?.amount ?? null,
-			top1PercentDps: curve.curve.find(point => point.percentile === 99)?.amount ?? null,
-			rankedKillsForJob: curve.rankedKills,
-			bestInWorld: curve.topParse,
+
+	// Public comparison per roster player's job.
+	const curvesByJob = new Map()
+	for (const player of rosterPlayers) {
+		if (!curvesByJob.has(player.job)) {
+			curvesByJob.set(player.job, await attempt(`Public rankings for ${player.job}`,
+				() => rankingCurve(fight.encounterID, player.job, fight.difficulty)))
 		}
-		: {available: false}
-}
-const rosterDpsOrder = groupRanking(rosterPlayers).byDpsHighestFirst
-for (const player of rosterPlayers) {
-	player.party = partyStanding(player, allStats)
-	player.breakdown = await attempt(`Ability breakdown for ${player.name}`,
-		() => loadPlayerBreakdown(code, fight.id, player.id))
-	player.grading = {
-		baselineScore: baselineScore(player, rosterDpsOrder),
-		maxGrade: player.roster.maxGrade,
-		howBaselineWorks: '55 + 0.45 x public percentile (or group standing if no public data), minus 8 per death. Bro may adjust by up to 10 points with a reason.',
+		const curve = curvesByJob.get(player.job)
+		player.publicComparison = curve
+			? {
+				available: true,
+				estimatedPercentile: estimatePercentile(player.dps, curve.curve),
+				parseColour: parseColour(estimatePercentile(player.dps, curve.curve)),
+				medianDps: curve.curve.find(point => point.percentile === 50)?.amount ?? null,
+				top1PercentDps: curve.curve.find(point => point.percentile === 99)?.amount ?? null,
+				rankedKillsForJob: curve.rankedKills,
+				bestInWorld: curve.topParse,
+			}
+			: {available: false}
 	}
-}
-if (!fight.kill) {
-	notes.push('This pull was a wipe. Public rankings only include kills, so percentiles are rough.')
-}
-
-const rival = fight.encounterID
-	? {
-		sameDifficulty: await attempt('King Ky lookup', () => rivalBest(fight.encounterID, fight.difficulty)),
-		harderDifficulty: fight.difficulty === 100
-			? await attempt('King Ky savage lookup', () => rivalBest(fight.encounterID, 101))
-			: null,
+	const rosterDpsOrder = groupRanking(rosterPlayers).byDpsHighestFirst
+	for (const player of rosterPlayers) {
+		player.party = partyStanding(player, allStats)
+		player.breakdown = await attempt(`Ability breakdown for ${player.name}`,
+			() => loadPlayerBreakdown(code, fight.id, player.id))
+		player.grading = {
+			baselineScore: baselineScore(player, rosterDpsOrder),
+			maxGrade: player.roster.maxGrade,
+			howBaselineWorks: '55 + 0.45 x public percentile (or group standing if no public data), minus 8 per death. Bro may adjust by up to 10 points with a reason.',
+		}
 	}
-	: null
+	if (!fight.kill) {
+		notes.push('This pull was a wipe. Public rankings only include kills, so percentiles are rough.')
+	}
 
-const anyPublic = rosterPlayers.some(player => player.publicComparison?.available)
+	const rival = fight.encounterID
+		? {
+			sameDifficulty: await attempt('King Ky lookup', () => rivalBest(fight.encounterID, fight.difficulty)),
+			harderDifficulty: fight.difficulty === 100
+				? await attempt('King Ky savage lookup', () => rivalBest(fight.encounterID, 101))
+				: null,
+		}
+		: null
 
-const facts = {
-	generatedAt: new Date().toISOString(),
-	source: {reportCode: code, fightId: fight.id, url: `https://www.fflogs.com/reports/${code}?fight=${fight.id}`},
-	fight: {
-		encounter: fight.name,
-		encounterId: fight.encounterID,
-		zone: report.zone?.name ?? null,
-		difficulty: fight.difficulty === 101 ? 'Savage' : fight.difficulty === 100 ? 'Normal' : fight.difficulty,
-		kill: Boolean(fight.kill),
-		duration: formatDuration(durationMs),
-		bossHpRemainingPercent: fight.kill ? 0 : fight.fightPercentage ?? null,
-		lastPhase: fight.lastPhase ?? null,
-		partySize: players.length,
-		date: new Date(report.startTime + fight.startTime).toISOString().slice(0, 10),
-	},
-	roster: rosterPlayers,
-	restOfParty: allStats.filter(player => player.roster == null)
-		.map(({name, job, dps, deaths, damageTaken}) => ({name, job, dps, deaths: deaths.length, damageTaken})),
-	comparisonMode: anyPublic ? 'public-rankings' : 'group-only',
-	groupComparison: {
-		roster: groupRanking(rosterPlayers),
-		wholeParty: groupRanking(allStats),
-	},
-	rival,
-	xivanalysis: {
-		note: 'Paste the top xivanalysis suggestions for each roster player here if you want Bro to use them.',
-		suggestions: {},
-	},
-	notes,
+	const anyPublic = rosterPlayers.some(player => player.publicComparison?.available)
+
+	const facts = {
+		generatedAt: new Date().toISOString(),
+		source: {reportCode: code, fightId: fight.id, url: `https://www.fflogs.com/reports/${code}?fight=${fight.id}`},
+		fight: {
+			encounter: fight.name,
+			encounterId: fight.encounterID,
+			zone: report.zone?.name ?? null,
+			difficulty: fight.difficulty === 101 ? 'Savage' : fight.difficulty === 100 ? 'Normal' : fight.difficulty,
+			kill: Boolean(fight.kill),
+			duration: formatDuration(durationMs),
+			bossHpRemainingPercent: fight.kill ? 0 : fight.fightPercentage ?? null,
+			lastPhase: fight.lastPhase ?? null,
+			partySize: players.length,
+			date: new Date(report.startTime + fight.startTime).toISOString().slice(0, 10),
+		},
+		roster: rosterPlayers,
+		restOfParty: allStats.filter(player => player.roster == null)
+			.map(({name, job, dps, deaths, damageTaken}) => ({name, job, dps, deaths: deaths.length, damageTaken})),
+		comparisonMode: anyPublic ? 'public-rankings' : 'group-only',
+		groupComparison: {
+			roster: groupRanking(rosterPlayers),
+			wholeParty: groupRanking(allStats),
+		},
+		rival,
+		xivanalysis: {
+			note: 'Paste the top xivanalysis suggestions for each roster player here if you want Bro to use them.',
+			suggestions: {},
+		},
+		notes: [...notes],
+	}
+	return facts
 }
 
-const outDir = join(HERE, 'out')
-mkdirSync(outDir, {recursive: true})
-const outFile = join(outDir, `${code}-${fight.id}.json`)
-writeFileSync(outFile, JSON.stringify(facts, null, '\t'))
-console.log(`${fight.name} (${facts.fight.kill ? 'kill' : 'wipe'}, ${facts.fight.duration}), comparison: ${facts.comparisonMode}`)
-for (const note of notes) { console.log(`note: ${note}`) }
-console.log(`Wrote ${outFile}`)
+export function writeFacts(facts) {
+	const code = facts.source.reportCode
+	const fight = {id: facts.source.fightId, name: facts.fight.encounter}
+	const outDir = join(HERE, 'out')
+	mkdirSync(outDir, {recursive: true})
+	const outFile = join(outDir, `${code}-${fight.id}.json`)
+	writeFileSync(outFile, JSON.stringify(facts, null, '\t'))
+	console.log(`${fight.name} (${facts.fight.kill ? 'kill' : 'wipe'}, ${facts.fight.duration}), comparison: ${facts.comparisonMode}`)
+	for (const note of facts.notes) { console.log(`note: ${note}`) }
+	console.log(`Wrote ${outFile}`)
+	return outFile
+}
+
+export {loadFight}
+
+// Run as a script: node facts.mjs <url or code> [fightId]
+if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+	const {code, fight} = parseInput(process.argv.slice(2))
+	writeFacts(await buildFacts(code, fight))
+}

@@ -17,6 +17,7 @@ import {Icon} from 'semantic-ui-react'
 import {formatDuration} from 'utilities'
 import {ActorList} from './ActorList'
 import {Analyse} from './Analyse'
+import {BroButton} from './Bro'
 import {PullList} from './PullList'
 import styles from './ReportFlow.module.css'
 
@@ -245,6 +246,8 @@ function AnalyseRoute({
 
 	return <>
 		<Breadcrumb title={actor.name}/>
+
+		<BroButton reportStore={reportStore} meta={parentMeta} report={report} pull={pull}/>
 
 		<Analyse
 			reportStore={reportStore}
