@@ -186,12 +186,16 @@ export async function buildFacts(code, fightArg) {
 				() => rankingCurve(fight.encounterID, player.job, fight.difficulty)))
 		}
 		const curve = curvesByJob.get(player.job)
+		// Beating the #1 public parse usually means the public rankings are from older
+		// gear (older fights), so treat them like a top-100-only list: no percentile.
+		const beatsWorldBest = curve?.topParse != null && player.dps > curve.topParse.dps
+		const noPercentile = Boolean(curve?.topOnly || beatsWorldBest)
 		player.publicComparison = curve
 			? {
 				available: true,
-				topOnly: curve.topOnly,
-				estimatedPercentile: curve.topOnly ? null : estimatePercentile(player.dps, curve.curve),
-				parseColour: curve.topOnly ? null : parseColour(estimatePercentile(player.dps, curve.curve)),
+				topOnly: noPercentile,
+				estimatedPercentile: noPercentile ? null : estimatePercentile(player.dps, curve.curve),
+				parseColour: noPercentile ? null : parseColour(estimatePercentile(player.dps, curve.curve)),
 				medianDps: curve.curve.find(point => point.percentile === 50)?.amount ?? null,
 				top1PercentDps: curve.curve.find(point => point.percentile === 99)?.amount ?? null,
 				rankedKillsForJob: curve.rankedKills,
