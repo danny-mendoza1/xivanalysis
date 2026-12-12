@@ -134,6 +134,9 @@ async function rankingCurve(encounterId, job, difficulty) {
 	const top = first.rankings?.[0]
 	return {
 		rankedKills: count,
+		// FF Logs sometimes only serves the first page (exactly 100 kills). That's the
+		// world's best, not a distribution, so percentiles from it would be meaningless.
+		topOnly: count === 100 && !first.hasMorePages,
 		curve,
 		topParse: top ? {name: top.name, server: top.server?.name ?? null, dps: Math.round(top.amount)} : null,
 	}
@@ -186,14 +189,18 @@ export async function buildFacts(code, fightArg) {
 		player.publicComparison = curve
 			? {
 				available: true,
-				estimatedPercentile: estimatePercentile(player.dps, curve.curve),
-				parseColour: parseColour(estimatePercentile(player.dps, curve.curve)),
+				topOnly: curve.topOnly,
+				estimatedPercentile: curve.topOnly ? null : estimatePercentile(player.dps, curve.curve),
+				parseColour: curve.topOnly ? null : parseColour(estimatePercentile(player.dps, curve.curve)),
 				medianDps: curve.curve.find(point => point.percentile === 50)?.amount ?? null,
 				top1PercentDps: curve.curve.find(point => point.percentile === 99)?.amount ?? null,
 				rankedKillsForJob: curve.rankedKills,
 				bestInWorld: curve.topParse,
 			}
 			: {available: false}
+	}
+	if (rosterPlayers.some(player => player.publicComparison?.topOnly)) {
+		notes.push('FF Logs only returned the top 100 kills for some jobs, so those players are compared to the top 100 (median and best) instead of a percentile, and their baseline uses group standing.')
 	}
 	const rosterDpsOrder = groupRanking(rosterPlayers).byDpsHighestFirst
 	for (const player of rosterPlayers) {
@@ -203,7 +210,7 @@ export async function buildFacts(code, fightArg) {
 		player.grading = {
 			baselineScore: baselineScore(player, rosterDpsOrder),
 			maxGrade: player.roster.maxGrade,
-			howBaselineWorks: '55 + 0.45 x public percentile (or group standing if no public data), minus 8 per death. Bro may adjust by up to 10 points with a reason.',
+			howBaselineWorks: '55 + 0.45 x public percentile (or group standing if no full public curve), minus 8 per death. Bro may adjust by up to 10 points with a reason.',
 		}
 	}
 	if (!fight.kill) {
