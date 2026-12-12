@@ -79,7 +79,7 @@ export function buildPlayerStats({players, damageDone, damageTaken, deaths, dura
 			server: player.server ?? null,
 			damageDone: damage,
 			dps: seconds > 0 ? Math.round(damage / seconds) : 0,
-			rdps: doneEntry?.totalRDPS != null ? Math.round(doneEntry.totalRDPS) : null,
+			rdps: doneEntry?.totalRDPS != null && seconds > 0 ? Math.round(doneEntry.totalRDPS / seconds) : null,
 			activeTimePercent: doneEntry?.activeTime != null && durationMs > 0
 				? Math.round(100 * doneEntry.activeTime / durationMs) : null,
 			damageTaken: takenEntry?.total ?? 0,

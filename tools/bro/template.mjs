@@ -30,6 +30,7 @@ export function resolvePlayers(facts, verdict) {
 
 function percentileHtml(player) {
 	const pub = player?.publicComparison
+	if (pub?.topOnly) { return `<span class="parse muted">n/a</span>` }
 	return pub?.available && pub.estimatedPercentile != null
 		? `<span class="parse" style="color:${PARSE_COLOURS[pub.parseColour] ?? '#fff'}">~${pub.estimatedPercentile}th</span>`
 		: '<span class="parse muted">n/a</span>'
@@ -40,7 +41,8 @@ function statLine(player) {
 	return `
 		<div class="stats">
 			<div><b>${number(player.dps)}</b><small>DPS</small></div>
-			<div>${percentileHtml(player)}<small>pct vs public ${escape(jobName(player.job))}s</small></div>
+			${player.party ? `<div><b>#${player.party.partyDpsRank}/${player.party.partySize}</b><small>party DPS rank</small></div>` : ''}
+			${player.publicComparison?.topOnly ? '' : `<div>${percentileHtml(player)}<small>pct vs public ${escape(jobName(player.job))}s</small></div>`}
 			<div><b>${player.deaths.length}</b><small>deaths</small></div>
 			<div><b>${number(player.damageTaken)}</b><small>dmg taken</small></div>
 			${player.activeTimePercent != null ? `<div><b>${player.activeTimePercent}%</b><small>active time</small></div>` : ''}
@@ -89,7 +91,9 @@ function coachingPage(resolved) {
 	const coaching = v.coaching ?? {}
 	const focus = coaching.focusFirst ?? {}
 	const pub = player?.publicComparison
-	const benchmark = pub?.available
+	const benchmark = pub?.available && pub.topOnly
+		? `Public top 100 ${escape(jobName(player?.job))}s: median ${number(pub.medianDps)} DPS · best ${number(pub.bestInWorld?.dps)} DPS`
+		: pub?.available
 		? `Job median ${number(pub.medianDps)} DPS · top 1% ${number(pub.top1PercentDps)} DPS · ${number(pub.rankedKillsForJob)} ranked kills`
 		: 'No public benchmark for this fight'
 	return `

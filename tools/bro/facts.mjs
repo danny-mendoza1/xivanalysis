@@ -54,7 +54,7 @@ async function loadFight(code, fightArg) {
 		: report.fights.find(candidate => candidate.id === Number(fightArg))
 	if (fight == null) { throw new Error(`Fight ${fightArg} not found in report ${code}`) }
 	const inFight = new Set(fight.friendlyPlayers ?? [])
-	const players = report.masterData.actors.filter(actor => inFight.has(actor.id))
+	const players = report.masterData.actors.filter(actor => inFight.has(actor.id) && actor.subType !== 'LimitBreak')
 	return {report, fight, players}
 }
 
@@ -87,22 +87,48 @@ const RANKINGS_QUERY = `
 		characterRankings(className: $job, specName: $job, metric: dps, difficulty: $difficulty, page: $page)
 	} } }`
 
+/**
+ * FF Logs doesn't always say how many ranked kills there are, only whether
+ * there are more pages. Find the last non-empty page by doubling, then
+ * binary search, so the curve spans the whole ranking and not just the top 100.
+ */
+async function countRankings(first, getPage) {
+	if (first.count != null) { return first.count }
+	if (!first.hasMorePages) { return first.rankings.length }
+	const hasRows = async page => ((await getPage(page))?.rankings ?? []).length > 0
+	let low = 1
+	let high = 2
+	while (await hasRows(high)) {
+		low = high
+		high *= 2
+		if (high > 4096) { break }
+	}
+	while (high - low > 1) {
+		const mid = Math.floor((low + high) / 2)
+		if (await hasRows(mid)) { low = mid } else { high = mid }
+	}
+	return (low - 1) * 100 + ((await getPage(low))?.rankings ?? []).length
+}
+
 /** Sample the public DPS rankings for this encounter + job at a few percentiles. */
 async function rankingCurve(encounterId, job, difficulty) {
 	const fetchPage = async page => {
 		const data = await graphql(RANKINGS_QUERY, {encounter: encounterId, job, difficulty, page})
 		return data.worldData.encounter?.characterRankings ?? null
 	}
-	const first = await fetchPage(1)
-	const count = first?.count ?? first?.rankings?.length ?? 0
-	if (!first || count === 0) { return null }
+	const pages = new Map()
+	const getPage = async page => {
+		if (!pages.has(page)) { pages.set(page, await fetchPage(page).catch(() => null)) }
+		return pages.get(page)
+	}
+	const first = await getPage(1)
+	if (!first || (first.rankings ?? []).length === 0) { return null }
+	const count = await countRankings(first, getPage)
 
-	const pages = new Map([[1, first]])
 	const curve = []
 	for (const percentile of CURVE_PERCENTILES) {
 		const {page, index} = rankForPercentile(percentile, count)
-		if (!pages.has(page)) { pages.set(page, await fetchPage(page).catch(() => null)) }
-		const amount = pages.get(page)?.rankings?.[index]?.amount
+		const amount = (await getPage(page))?.rankings?.[index]?.amount
 		if (amount != null) { curve.push({percentile, amount: Math.round(amount)}) }
 	}
 	const top = first.rankings?.[0]
