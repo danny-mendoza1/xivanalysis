@@ -218,7 +218,9 @@ export async function exportPullForBro(opts: {
 
 	const players: Record<string, BroPlayerAnalysis> = {}
 	for (const actor of crew) {
-		onProgress?.(`Analysing ${actor.name}...`)
+		onProgress?.(`Analysing ${actor.name} (${Object.keys(players).length + 1} of ${crew.length}). The page may pause while this runs...`)
+		// Let the browser paint the progress text before the (synchronous) analysis starts.
+		await new Promise(resolve => setTimeout(resolve, 50))
 		try {
 			players[actor.name] = await analyseActor(reportStore, pullMeta, report, pull, actor)
 		} catch (error) {
