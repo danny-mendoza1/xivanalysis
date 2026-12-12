@@ -196,11 +196,12 @@ export async function buildFacts(code, fightArg) {
 				top1PercentDps: curve.curve.find(point => point.percentile === 99)?.amount ?? null,
 				rankedKillsForJob: curve.rankedKills,
 				bestInWorld: curve.topParse,
+				beatsWorldBest,
 			}
 			: {available: false}
 	}
 	if (rosterPlayers.some(player => player.publicComparison?.topOnly)) {
-		notes.push('FF Logs only returned the top 100 kills for some jobs, so those players are compared to the top 100 (median and best) instead of a percentile, and their baseline uses group standing.')
+		notes.push('Public rankings for some jobs are only the top 100 kills, or a roster player beat the #1 parse (older-gear rankings), so those players get no percentile and their baseline uses group standing.')
 	}
 	const rosterDpsOrder = groupRanking(rosterPlayers).byDpsHighestFirst
 	for (const player of rosterPlayers) {
