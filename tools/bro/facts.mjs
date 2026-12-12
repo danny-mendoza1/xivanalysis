@@ -93,7 +93,8 @@ const RANKINGS_QUERY = `
  * binary search, so the curve spans the whole ranking and not just the top 100.
  */
 async function countRankings(first, getPage) {
-	if (first.count != null) { return first.count }
+	// NOTE: FF Logs' `count` is the number of rankings on THIS page (100), not the
+	// total. Trusting it was why every curve stopped at the top 100.
 	if (!first.hasMorePages) { return first.rankings.length }
 	const hasRows = async page => ((await getPage(page))?.rankings ?? []).length > 0
 	let low = 1
@@ -111,7 +112,27 @@ async function countRankings(first, getPage) {
 }
 
 /** Sample the public DPS rankings for this encounter + job at a few percentiles. */
+// Rankings barely move within a day, and sampling them costs API points, so
+// cache each encounter + job + difficulty curve on disk for 12 hours.
+const CURVE_CACHE_MS = 12 * 60 * 60 * 1000
+const curveCacheFile = join(HERE, 'out', 'rankings-cache.json')
+function readCurveCache() {
+	try { return JSON.parse(readFileSync(curveCacheFile, 'utf8')) } catch { return {} }
+}
+
 async function rankingCurve(encounterId, job, difficulty) {
+	const cacheKey = `${encounterId}|${job}|${difficulty}`
+	const cache = readCurveCache()
+	if (cache[cacheKey] && Date.now() - cache[cacheKey].at < CURVE_CACHE_MS) { return cache[cacheKey].curve }
+	const curve = await sampleRankingCurve(encounterId, job, difficulty)
+	if (curve) {
+		mkdirSync(dirname(curveCacheFile), {recursive: true})
+		writeFileSync(curveCacheFile, JSON.stringify({...readCurveCache(), [cacheKey]: {at: Date.now(), curve}}))
+	}
+	return curve
+}
+
+async function sampleRankingCurve(encounterId, job, difficulty) {
 	const fetchPage = async page => {
 		const data = await graphql(RANKINGS_QUERY, {encounter: encounterId, job, difficulty, page})
 		return data.worldData.encounter?.characterRankings ?? null
@@ -134,9 +155,10 @@ async function rankingCurve(encounterId, job, difficulty) {
 	const top = first.rankings?.[0]
 	return {
 		rankedKills: count,
-		// FF Logs sometimes only serves the first page (exactly 100 kills). That's the
-		// world's best, not a distribution, so percentiles from it would be meaningless.
+		// If FF Logs only serves one full page, that's the world's best 100, not a
+		// distribution, so percentiles from it would be meaningless.
 		topOnly: count === 100 && !first.hasMorePages,
+		pagesRead: pages.size,
 		curve,
 		topParse: top ? {name: top.name, server: top.server?.name ?? null, dps: Math.round(top.amount)} : null,
 	}
